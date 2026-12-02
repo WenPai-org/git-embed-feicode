@@ -106,6 +106,20 @@ trait GitEmbedFeiCode_Block_Trait
         ]);
 
         wp_register_script(
+            "git-embed-feicode-editor-preview",
+            plugin_dir_url(GIT_EMBED_FEICODE_FILE) . "assets/block-parts/preview.js",
+            ["wp-element", "wp-components", "wp-i18n"],
+            self::PLUGIN_VERSION,
+        );
+
+        wp_register_script(
+            "git-embed-feicode-editor-inspector",
+            plugin_dir_url(GIT_EMBED_FEICODE_FILE) . "assets/block-parts/inspector.js",
+            ["wp-element", "wp-block-editor", "wp-components", "wp-i18n"],
+            self::PLUGIN_VERSION,
+        );
+
+        wp_register_script(
             "git-embed-feicode-editor",
             plugin_dir_url(GIT_EMBED_FEICODE_FILE) . "assets/block.js",
             [
@@ -114,6 +128,8 @@ trait GitEmbedFeiCode_Block_Trait
                 "wp-editor",
                 "wp-components",
                 "wp-i18n",
+                "git-embed-feicode-editor-preview",
+                "git-embed-feicode-editor-inspector",
             ],
             self::PLUGIN_VERSION,
         );
@@ -125,11 +141,20 @@ trait GitEmbedFeiCode_Block_Trait
             self::PLUGIN_VERSION,
         );
 
-        wp_set_script_translations(
-            "git-embed-feicode-editor",
-            self::TEXT_DOMAIN,
-            plugin_dir_path(GIT_EMBED_FEICODE_FILE) . "languages",
-        );
+        foreach (
+            [
+                "git-embed-feicode-editor-preview",
+                "git-embed-feicode-editor-inspector",
+                "git-embed-feicode-editor",
+            ]
+            as $script_handle
+        ) {
+            wp_set_script_translations(
+                $script_handle,
+                self::TEXT_DOMAIN,
+                plugin_dir_path(GIT_EMBED_FEICODE_FILE) . "languages",
+            );
+        }
 
         if (is_user_logged_in() && current_user_can("edit_posts")) {
             wp_localize_script("git-embed-feicode-editor", "gitEmbedAjax", [
